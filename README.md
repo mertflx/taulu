@@ -1,77 +1,81 @@
+<p align="right"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
+
 <h1 align="center">Taulu</h1>
 
-<p align="center">Televizyonu ev paneline, şarkı sözü ekranına ve dijital tabloya dönüştüren Android TV uygulaması.</p>
+<p align="center">An Android TV app that turns your television into a home dashboard, a lyrics screen and a digital picture frame.</p>
 
-<p align="center">Android TV · Java · WebView · Node.js (geliştirme)</p>
+<p align="center">Android TV · Java · WebView · Node.js (development)</p>
 
 <p align="center">
-  <img src="docs/screenshots/ev.webp" alt="Taulu ev ekranı" width="100%">
+  <img src="docs/screenshots/ev.webp" alt="Taulu home screen" width="100%">
 </p>
 
-<p align="center"><em>Görüntülerdeki bütün değerler örnek veridir.</em></p>
+<p align="center"><em>All values in the screenshots are sample data. The interface is in Turkish.</em></p>
 
-*Taulu* Fincede "tablo, resim" demektir.
+*Taulu* is Finnish for "painting" or "picture".
 
-## Neler gösterir?
+## What does it show?
 
-- **Ev:** saat, hava durumu, ev içi sıcaklık ve nem, ışıklara göre değişen 3B salon görünümü.
-- **Müzik:** çalan şarkı ve eş zamanlı sözler; Spotify ve HomePod/AirPlay kaynakları.
-- **Tablo:** kullanılmadığında klasik tablolardan slayt gösterisi.
-- **Bilgisayar:** Windows ajanından gelen işlemci, bellek ve ekran kartı durumu.
-- **Kullanım:** Claude ve Codex kullanım sınırları.
+- **Home:** clock, weather, indoor temperature and humidity, and a 3D living room that changes with your lights.
+- **Music:** the current track with synced lyrics, from Spotify and HomePod/AirPlay.
+- **Art:** a slideshow of classic paintings when the TV is idle.
+- **Computer:** CPU, memory and GPU status sent by a Windows agent.
+- **Usage:** Claude and Codex usage limits.
 
-| ![Müzik ve şarkı sözleri](docs/screenshots/muzik.webp) | ![Tablo modu](docs/screenshots/tablo.webp) |
+| ![Music and lyrics](docs/screenshots/muzik.webp) | ![Art mode](docs/screenshots/tablo.webp) |
 | :---: | :---: |
-| **Müzik ve şarkı sözleri** | **Tablo modu** |
+| **Music and lyrics** | **Art mode** |
 
-## Nasıl çalışır?
+## How does it work?
 
-Ürünün tamamı TV kutusundaki Android uygulamasında çalışır; bilgisayar yalnızca geliştirme ve yükleme için gerekir. Uygulama içindeki küçük HTTP sunucusu arayüzü sunar, Apple Home otomasyonlarından gelen bildirimleri ve kaynakları birleştirir.
+The whole product runs in the Android app on the TV box; a computer is needed only for development and installation. A small HTTP server inside the app serves the interface, receives notifications from Apple Home automations and combines the sources.
 
 ```text
-android/      TV uygulaması ve gömülü sunucu
-ui/           Panel arayüzü (HTML, CSS, JavaScript)
-server/       Arayüz geliştirmek için örnek veri sunucusu
-pc-agent/     Bilgisayar durumunu gönderen Windows ajanı (.NET)
-tools/        ADB ve kurulum yardımcıları
-models/       3B salon modeli (glTF)
-docs/         Mimari ve otomasyon belgeleri
+android/      TV app and embedded server
+ui/           Dashboard interface (HTML, CSS, JavaScript)
+server/       Sample data server for interface development
+pc-agent/     Windows agent that reports computer status (.NET)
+tools/        ADB and setup helpers
+models/       3D living room model (glTF)
+docs/         Architecture and automation documents
 ```
 
-## Arayüzü bilgisayarda açma
+## Open the interface on a computer
 
-Bağımlılık kurmak gerekmez:
+There are no dependencies to install:
 
 ```bash
 npm start
 ```
 
-`http://localhost:8787` adresini aç. `1`–`4` tuşları Ev, Müzik, Tablo ve Ayarlar ekranları arasında geçer. `SPOTIFY_CLIENT_ID` tanımlı değilse örnek müzik verisi kullanılır.
+Open `http://localhost:8787`. Keys `1`–`4` switch between the Home, Music, Art and Settings screens. Sample music data is used when `SPOTIFY_CLIENT_ID` is not set.
 
-## Android derlemesi
+## Android build
 
-JDK 17 ve Android SDK gerekir. Spotify için kendi istemci kimliğini kök dizindeki `.env` dosyasına yaz (örnek: `.env.example`).
+You need JDK 17 and the Android SDK. For Spotify, put your own client ID in the `.env` file in the root folder (see `.env.example`).
 
 ```bash
 cd android
 ./gradlew assembleDebug
 ```
 
-En düşük Android sürümü 7.0'dır (API 24).
+The minimum Android version is 7.0 (API 24).
 
-## Gizlilik ve güvenlik
+## Privacy and security
 
-- Depoda anahtar, oturum bilgisi veya gerçek cihaz adresi yoktur. Belgelerdeki IP adresleri örnektir.
-- `.env`, `data/` ve `pc-agent/config.json` Git'e eklenmez; kendi değerlerini buralarda tut.
-- Bildirim anahtarı ilk açılışta cihazda rastgele üretilir.
-- Sunucu şifresiz HTTP kullanır ve yalnızca ev ağı içindir. Portu internete açma.
+- The repository contains no keys, session data or real device addresses. IP addresses in the documents are examples.
+- `.env`, `data/` and `pc-agent/config.json` are ignored by Git; keep your own values there.
+- The notification key is generated randomly on the device at first launch.
+- The server uses unencrypted HTTP and is meant for your home network only. Do not expose the port to the internet.
 
-## Belgeler
+## Documents
 
-- [Android arka ucu ve uç noktalar](docs/android-backend.md)
-- [Apple Home otomasyonları](docs/apple-home-otomasyonlari.md)
-- [Müzik veri sözleşmesi](docs/music-contract.md)
+These are in Turkish.
 
-## Teşekkür
+- [Android backend and endpoints](docs/android-backend.md)
+- [Apple Home automations](docs/apple-home-otomasyonlari.md)
+- [Music data contract](docs/music-contract.md)
 
-HomePod bağlantısı [pyatv](https://github.com/postlund/pyatv) projesinden uyarlanmıştır. Üçüncü taraf lisansları [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır. Apple, Spotify, Xiaomi, Anthropic ve OpenAI ile resmî bir bağı yoktur.
+## Credits
+
+The HomePod connection is adapted from [pyatv](https://github.com/postlund/pyatv). Third-party licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Taulu is not affiliated with Apple, Spotify, Xiaomi, Anthropic or OpenAI.
