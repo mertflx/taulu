@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="220" viewBox="0 0 440 220">
+  <!-- Kohaku koi, üstten görünüm, hafif kıvrılarak yüzüyor -->
+  <defs>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe4d9" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#f3c3b2" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="red" cx=".45" cy=".4" r=".75">
+      <stop offset="0" stop-color="#f2603f"/>
+      <stop offset="1" stop-color="#d1361f"/>
+    </radialGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a3c28" stop-opacity=".16"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7a3c28" stop-opacity=".18"/>
+    </linearGradient>
+    <clipPath id="b">
+      <path d="M30 122 C30 100 52 86 84 84 C130 80 180 82 228 94 C270 104 304 120 340 142 L336 154 C300 140 262 140 230 146 C180 154 130 160 92 158 C54 156 30 144 30 122Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- kuyruk -->
+  <path d="M336 145 C362 128 394 116 434 118 C416 134 406 150 404 168 C384 160 362 154 336 150Z" fill="url(#fin)"/>
+  <path d="M336 150 C356 170 374 196 406 214 C402 194 398 180 404 168 C382 164 360 156 336 150Z" fill="url(#fin)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.3" stroke-linecap="round">
+    <path d="M340 147 C366 134 396 124 426 122"/><path d="M340 148 C364 142 386 140 408 146"/>
+    <path d="M340 151 C360 168 378 188 400 206"/><path d="M340 151 C362 160 382 168 402 178"/>
+  </g>
+
+  <!-- göğüs ve karın yüzgeçleri -->
+  <path d="M100 88 C108 60 132 30 176 16 C178 40 166 66 140 86 C126 92 110 92 100 88Z" fill="url(#fin)"/>
+  <path d="M100 154 C108 182 134 204 182 214 C182 190 168 170 140 156 C126 150 110 150 100 154Z" fill="url(#fin)"/>
+  <path d="M214 98 C222 80 236 70 258 66 C254 80 244 92 232 100Z" fill="url(#fin)"/>
+  <path d="M214 144 C222 162 238 172 260 176 C254 162 244 150 232 142Z" fill="url(#fin)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round">
+    <path d="M108 86 C124 64 146 40 172 22"/><path d="M118 88 C134 72 150 58 170 44"/>
+    <path d="M108 156 C126 178 150 198 178 210"/><path d="M118 154 C136 166 154 178 176 190"/>
+  </g>
+
+  <!-- gövde -->
+  <path d="M30 122 C30 100 52 86 84 84 C130 80 180 82 228 94 C270 104 304 120 340 142 L336 154 C300 140 262 140 230 146 C180 154 130 160 92 158 C54 156 30 144 30 122Z" fill="#fffaf4"/>
+  <g clip-path="url(#b)">
+    <path d="M58 100 C64 88 84 86 98 92 C112 96 118 112 112 126 C106 138 88 144 74 138 C62 132 54 116 58 100Z" fill="url(#red)"/>
+    <path d="M132 86 C150 80 170 87 186 84 C204 81 222 90 232 98 C240 110 235 124 238 140 C222 148 204 145 190 152 C172 157 152 150 140 155 C128 141 136 126 128 112 C124 102 126 92 132 86Z" fill="url(#red)"/>
+    <path d="M262 116 C276 112 292 120 306 129 C298 137 284 140 270 138 C262 132 258 124 262 116Z" fill="#f07a58"/>
+    <path d="M196 102 C202 97 212 99 211 106 C209 112 199 112 196 102Z" fill="#2a2220"/>
+    <path d="M158 138 C163 135 169 139 166 144 C162 147 156 144 158 138Z" fill="#2a2220"/>
+    <path d="M282 124 C287 122 291 126 288 130 C284 132 280 129 282 124Z" fill="#2a2220"/>
+    <path d="M30 0 H440 V220 H0Z" fill="url(#shade)"/>
+  </g>
+  <path d="M30 122 C30 100 52 86 84 84 C130 80 180 82 228 94 C270 104 304 120 340 142 L336 154 C300 140 262 140 230 146 C180 154 130 160 92 158 C54 156 30 144 30 122Z" fill="none" stroke="#e4c3b5" stroke-width="1.2"/>
+
+  <!-- gözler ve bıyıklar -->
+  <circle cx="52" cy="104" r="5.2" fill="#ffffff"/><circle cx="51" cy="104" r="3.3" fill="#2a2220"/>
+  <circle cx="52" cy="140" r="5.2" fill="#ffffff"/><circle cx="51" cy="140" r="3.3" fill="#2a2220"/>
+  <path d="M33 114 C24 110 17 104 12 94 M33 130 C24 134 17 140 12 150" stroke="#c9a397" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

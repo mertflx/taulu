@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV ana ekran kartı (320x180) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#0b0b0c" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#3dec2913" android:pathData="M0,0h320v180h-320z" />
+    <!-- ev simgesi -->
+    <path android:fillColor="#ec2913"
+        android:pathData="M60,92 L100,58 L140,92 L132,92 L132,124 L110,124 L110,104 L90,104 L90,124 L68,124 L68,92 Z" />
+    <!-- "Taulu" yazısı yerine sade çizgiler -->
+    <path android:fillColor="#f6f6f8" android:pathData="M160,74h110v14h-110z" />
+    <path android:fillColor="#a6a6ad" android:pathData="M160,98h76v10h-76z" />
+</vector>

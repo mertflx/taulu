@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="300" viewBox="0 0 460 300">
+  <!-- Sakura dalı: sağ üstten girip sola doğru incelir; çiçekler kümeler halinde -->
+  <defs>
+    <radialGradient id="pg" cx="0" cy="0" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9566f"/>
+      <stop offset=".3" stop-color="#f08ea1"/>
+      <stop offset=".75" stop-color="#fbd2da"/>
+      <stop offset="1" stop-color="#fff0f2"/>
+    </radialGradient>
+    <path id="p" d="M0 0 C-9 -5 -12 -16 -7.5 -22 C-5 -24.5 -2 -23.5 0 -20 C2 -23.5 5 -24.5 7.5 -22 C12 -16 9 -5 0 0Z"/>
+    <g id="f">
+      <use xlink:href="#p" fill="url(#pg)" transform="rotate(4)"/>
+      <use xlink:href="#p" fill="url(#pg)" transform="rotate(76)"/>
+      <use xlink:href="#p" fill="url(#pg)" transform="rotate(148)"/>
+      <use xlink:href="#p" fill="url(#pg)" transform="rotate(220)"/>
+      <use xlink:href="#p" fill="url(#pg)" transform="rotate(292)"/>
+      <g stroke="#c13b57" stroke-width=".9" stroke-linecap="round" fill="none">
+        <path d="M0 0 L1 -10 M0 0 L8 -6 M0 0 L9 3 M0 0 L3 9 M0 0 L-5 8 M0 0 L-9 2 M0 0 L-7 -7"/>
+      </g>
+      <g fill="#f1b94c"><circle cx="1" cy="-10" r="1.5"/><circle cx="8" cy="-6" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="9" r="1.5"/><circle cx="-5" cy="8" r="1.5"/><circle cx="-9" cy="2" r="1.5"/><circle cx="-7" cy="-7" r="1.5"/></g>
+      <circle r="2.8" fill="#a92c47"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0 C-6 -5 -6 -14 0 -19 C6 -14 6 -5 0 0Z" fill="#ea7891"/>
+      <path d="M0 -3 C-2 -8 -1 -13 0 -16" stroke="#fbc6d0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <path d="M0 3 C-5 1 -5 -4 -3 -5 L3 -5 C5 -4 5 1 0 3Z" fill="#7c9752"/>
+    </g>
+    <path id="leaf" d="M0 0 C7 -7 18 -9 27 -4 C20 3 9 5 0 0Z" fill="#93b06c"/>
+  </defs>
+
+  <!-- dal (kalından inceye) -->
+  <g fill="none" stroke="#3a2a24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M480 -12 C446 18 414 38 370 56" stroke-width="11"/>
+    <path d="M370 56 C330 72 300 70 262 86" stroke-width="8"/>
+    <path d="M262 86 C226 102 200 128 160 140" stroke-width="5.5"/>
+    <path d="M160 140 C128 150 100 148 70 160" stroke-width="3"/>
+    <path d="M370 56 C364 80 372 100 360 122" stroke-width="4"/>
+    <path d="M262 86 C258 66 262 50 252 32" stroke-width="3"/>
+    <path d="M208 116 C204 140 212 160 202 180" stroke-width="3"/>
+  </g>
+  <path d="M470 -4 C440 22 410 40 370 54 C332 68 302 66 264 82" fill="none" stroke="#6e5249" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+  <!-- çiçek sapları -->
+  <g stroke="#5e4a3a" stroke-width="1.4" fill="none" stroke-linecap="round">
+    <path d="M384 52 L396 76"/><path d="M362 122 L360 134"/><path d="M362 120 L386 118"/>
+    <path d="M268 88 L284 102"/><path d="M256 92 L246 106"/><path d="M252 34 L272 46"/>
+    <path d="M202 178 L222 176"/><path d="M164 140 L152 158"/><path d="M170 136 L170 124"/>
+  </g>
+
+  <!-- yapraklar -->
+  <use xlink:href="#leaf" transform="translate(372 120) rotate(15)"/>
+  <use xlink:href="#leaf" transform="translate(258 90) rotate(150)"/>
+  <use xlink:href="#leaf" transform="translate(206 178) rotate(160)"/>
+  <use xlink:href="#leaf" transform="translate(320 70) rotate(-60) scale(.8)"/>
+
+  <!-- çiçek kümeleri -->
+  <use xlink:href="#f" transform="translate(398 80) rotate(12) scale(1.25)"/>
+  <use xlink:href="#f" transform="translate(360 138) rotate(-18) scale(1.3)"/>
+  <use xlink:href="#f" transform="translate(390 116) rotate(30) scale(1)"/>
+  <use xlink:href="#f" transform="translate(286 104) rotate(-8) scale(1.2)"/>
+  <use xlink:href="#f" transform="translate(244 110) rotate(40) scale(1)"/>
+  <use xlink:href="#f" transform="translate(252 28) rotate(-25) scale(1.1)"/>
+  <use xlink:href="#f" transform="translate(200 190) rotate(20) scale(1.25)"/>
+  <use xlink:href="#f" transform="translate(226 176) rotate(-30) scale(.95)"/>
+  <use xlink:href="#f" transform="translate(150 162) rotate(8) scale(1.1)"/>
+
+  <!-- tomurcuklar -->
+  <use xlink:href="#bud" transform="translate(272 48) rotate(70)"/>
+  <use xlink:href="#bud" transform="translate(170 124) rotate(-5)"/>
+  <use xlink:href="#bud" transform="translate(344 112) rotate(-60) scale(.9)"/>
+  <use xlink:href="#bud" transform="translate(70 160) rotate(-80)"/>
+  <use xlink:href="#bud" transform="translate(90 151) rotate(-20) scale(.85)"/>
+
+  <!-- savrulan yapraklar -->
+  <use xlink:href="#p" fill="#f5adbb" transform="translate(118 222) rotate(40) scale(.75)"/>
+  <use xlink:href="#p" fill="#f9c8d1" transform="translate(56 250) rotate(-35) scale(.65)"/>
+  <use xlink:href="#p" fill="#f5adbb" transform="translate(300 250) rotate(120) scale(.7)"/>
+</svg>

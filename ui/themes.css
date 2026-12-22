@@ -1,0 +1,162 @@
+/* Taulu temaları — yalnızca renk/yazı tipi; düzen style.css'te aynen kalır.
+   Uygulama: <html data-theme="koi|gece|orman|alacakaranlik">, Ayarlar > Tema (localStorage taulu.theme). Tema yoksa mevcut görünüm.
+   Mali-450: blur yok, yalnızca statik gradyan + tek SVG süs. */
+
+/* Fraunces (OFL, Google Fonts) — yalnızca Koi temasında kullanıldığında indirilir */
+@font-face { font-family: Fraunces; font-style: normal; font-weight: 300 500; font-display: swap;
+  src: url(fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Fraunces; font-style: normal; font-weight: 300 500; font-display: swap;
+  src: url(fonts/fraunces-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+
+/* ============ 1 · KOİ — duvardaki tablodan: krem kâğıt, alev kırmızısı, su mavisi ============ */
+html[data-theme="koi"] #view-home {
+  --ink: #2a211c; --mute: #75655c; --line: rgba(60, 40, 30, .16); --raise: #e9ddcf;
+  --warm: #d83a22; --edge: rgba(60, 40, 30, .1);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 46% 40% at 30% 60%, #dfe7ea 0%, transparent 72%),
+    radial-gradient(ellipse 40% 50% at 84% 108%, #dbe4e7 0%, transparent 70%),
+    linear-gradient(160deg, #f6efe5, #efe5d8 60%, #ebe0d1);
+}
+html[data-theme="koi"] #view-home::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+  background:
+    url("themes/koi-sakura.svg") 380px -10px / 414px 270px no-repeat,
+    url("themes/koi-fish.svg") 660px 712px / 314px 157px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360' viewBox='0 0 520 360'%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' opacity='.9'%3E%3Cpath d='M20 300 Q48 270 76 300 Q104 270 132 300 Q160 270 188 300 Q216 270 244 300 Q272 270 300 300 Q328 270 356 300'/%3E%3Cpath d='M60 330 Q88 300 116 330 Q144 300 172 330 Q200 300 228 330 Q256 300 284 330 Q312 300 340 330 Q368 300 396 330'/%3E%3C/g%3E%3C/svg%3E") 260px 520px / 520px 360px no-repeat;
+}
+html[data-theme="koi"] .sys-tp { color: #2f7d4a !important; }
+html[data-theme="koi"] .clock-big,
+html[data-theme="koi"] .wx-temp,
+html[data-theme="koi"] .in-temp { font-family: Fraunces, Georgia, serif; font-weight: 300; letter-spacing: -.04em; }
+html[data-theme="koi"] .date-big { color: #5e4f47; }
+html[data-theme="koi"] .home-right .lbl { color: #2a211c; }
+html[data-theme="koi"] .home-right section:nth-child(n+2) .lbl::after { content: ''; display: inline-block; width: 26px; height: 2px; margin-left: 14px; background: #d83a22; }
+html[data-theme="koi"] .salon-slot::before { background: radial-gradient(ellipse, #7a5a4a40, transparent 69%); }
+html[data-theme="koi"] .dchip { background: #fbf6ee; box-shadow: inset 0 0 0 1px #e3d6c6; color: #75655c; }
+html[data-theme="koi"] .dchip.on { color: #2a211c; }
+html[data-theme="koi"] .dchip.on .ico { color: #d83a22; }
+html[data-theme="koi"] .chip + .chip { border-left-color: rgba(60, 40, 30, .16); }
+html[data-theme="koi"] .sys-bar { background: rgba(60, 40, 30, .1); }
+html[data-theme="koi"] .sys-bar i { background: #2a211c; }
+html[data-theme="koi"] .c-pc .sys-bar i { background: #d83a22; }
+html[data-theme="koi"] .sky-track { color: #5e4f47; }
+html[data-theme="koi"] .sky-track::before { background: radial-gradient(ellipse, rgba(216, 58, 34, .12), transparent 70%); }
+html[data-theme="koi"] .sky-track > svg { color: #b49b8c; }
+html[data-theme="koi"] .wx-ico { color: #d83a22; }
+html[data-theme="koi"] .u-plan, html[data-theme="koi"] .in-air-m { background: #e9ddcf; color: #5e4f47; }
+
+/* ============ 2 · GECE — gece yarısı mavisi, sıcak amber ============ */
+html[data-theme="gece"] #view-home {
+  --ink: #efe8da; --mute: #9aa3b2; --line: rgba(160, 175, 200, .16); --raise: #1d2533; --warm: #f2b35b;
+  background:
+    radial-gradient(ellipse 50% 56% at 24% 52%, #3a2a1a 0%, transparent 78%),
+    linear-gradient(170deg, #121825, #0b0f17 55%, #07090e);
+}
+html[data-theme="gece"] .date-big { color: #c9cfda; }
+html[data-theme="gece"] .clock-big { font-weight: 300; }
+html[data-theme="gece"] .dchip { background: #161d29; box-shadow: inset 0 0 0 1px #263043; }
+html[data-theme="gece"] .dchip.on .ico { color: #f2b35b; }
+html[data-theme="gece"] .sys-bar i { background: #efe8da; }
+html[data-theme="gece"] .c-pc .sys-bar i { background: #f2b35b; }
+html[data-theme="gece"] .sky-track::before { background: radial-gradient(ellipse, rgba(242, 179, 91, .16), transparent 70%); }
+html[data-theme="gece"] .wx-ico { color: #f2b35b; }
+
+/* ============ 3 · ORMAN — koyu çam yeşili, adaçayı ve krem ============ */
+html[data-theme="orman"] #view-home {
+  --ink: #eef0e6; --mute: #a9b8a8; --line: rgba(200, 220, 195, .16); --raise: #2a3a31; --warm: #e8c872;
+  background:
+    radial-gradient(ellipse 54% 60% at 24% 52%, #5b4a2e70 0%, transparent 80%),
+    radial-gradient(ellipse 70% 80% at 78% -20%, #3f6b52, transparent 82%),
+    linear-gradient(160deg, #203128, #17241d 50%, #0f1913 92%);
+}
+html[data-theme="orman"] .date-big { color: #d7e2d3; }
+html[data-theme="orman"] .dchip { background: #2c4035; box-shadow: inset 0 0 0 1px #3a5245; }
+html[data-theme="orman"] .dchip.on .ico { color: #e8c872; }
+html[data-theme="orman"] .sys-bar i { background: #eef0e6; }
+html[data-theme="orman"] .c-pc .sys-bar i { background: #9fd3a8; }
+html[data-theme="orman"] .sky-track::before { background: radial-gradient(ellipse, rgba(232, 200, 114, .18), transparent 70%); }
+html[data-theme="orman"] .wx-ico { color: #e8c872; }
+
+/* ============ 4 · ALACAKARANLIK — mor-lacivert gökyüzü, mercan ve şeftali ============ */
+html[data-theme="alacakaranlik"] #view-home {
+  --ink: #fbf3f4; --mute: #c8b9cf; --line: rgba(235, 210, 240, .18); --raise: #3d2e52; --warm: #ff9f7a;
+  background:
+    radial-gradient(ellipse 56% 60% at 24% 54%, #c8607055 0%, transparent 82%),
+    radial-gradient(ellipse 80% 80% at 82% -24%, #6a4a8c, transparent 84%),
+    linear-gradient(165deg, #2e2342, #1e1830 50%, #120f1f 92%);
+}
+html[data-theme="alacakaranlik"] .date-big { color: #eadcf0; }
+html[data-theme="alacakaranlik"] .dchip { background: #332745; }
+html[data-theme="alacakaranlik"] .dchip.on .ico { color: #ff9f7a; }
+html[data-theme="alacakaranlik"] .sys-bar i { background: #fbf3f4; }
+html[data-theme="alacakaranlik"] .c-pc .sys-bar i { background: #ff9f7a; }
+html[data-theme="alacakaranlik"] .sky-track::before { background: radial-gradient(ellipse, rgba(255, 159, 122, .24), transparent 70%); }
+html[data-theme="alacakaranlik"] .wx-ico { color: #ffb48f; }
+
+/* ============ ÖNİZLEME PALETLERİ (Tema seçme penceresi) ============ */
+.theme-dot[data-pv="default"] { background: linear-gradient(135deg, #27616b, #192532 60%, #ffc589); }
+.theme-dot[data-pv="koi"] { background: linear-gradient(135deg, #f6efe5, #efe5d8 58%, #d83a22); }
+.theme-dot[data-pv="gece"] { background: linear-gradient(135deg, #121825, #0b0f17 58%, #f2b35b); }
+.theme-dot[data-pv="orman"] { background: linear-gradient(135deg, #3f6b52, #17241d 60%, #e8c872); }
+.theme-dot[data-pv="alacakaranlik"] { background: linear-gradient(135deg, #6a4a8c, #1e1830 58%, #ff9f7a); }
+
+.tp-shot[data-pv="default"] {
+  --pv-ink: #fafbff; --pv-mute: #c5d3db; --pv-line: rgba(220, 236, 247, .2);
+  --pv-warm: #ffc589; --pv-wx: #ffe1a8; --pv-bar: #fafbff; --pv-bar-pc: #87d6e9; --pv-nav: #ffc589;
+  background:
+    radial-gradient(ellipse 58% 64% at 23% 49%, #b576516b, transparent 84%),
+    radial-gradient(ellipse 74% 86% at 74% -24%, #27616b, transparent 85%),
+    linear-gradient(156deg, #293947, #192532 48%, #101923 90%);
+}
+
+.tp-shot[data-pv="koi"] {
+  --pv-ink: #2a211c; --pv-mute: #75655c; --pv-line: rgba(60, 40, 30, .18);
+  --pv-warm: #d83a22; --pv-wx: #d83a22; --pv-bar: #2a211c; --pv-bar-pc: #d83a22; --pv-nav: #d83a22;
+  background:
+    radial-gradient(ellipse 46% 40% at 30% 60%, #dfe7ea 0%, transparent 72%),
+    radial-gradient(ellipse 40% 50% at 84% 108%, #dbe4e7 0%, transparent 70%),
+    linear-gradient(160deg, #f6efe5, #efe5d8 60%, #ebe0d1);
+}
+.tp-shot[data-pv="koi"]::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    url("themes/koi-sakura.svg") 88px -2px / 95px 62px no-repeat,
+    url("themes/koi-fish.svg") 152px 164px / 72px 36px no-repeat;
+}
+.tp-shot[data-pv="koi"] .tp-clock,
+.tp-shot[data-pv="koi"] .tp-temp,
+.tp-shot[data-pv="koi"] .tp-intemp { font-family: Fraunces, Georgia, serif; font-weight: 300; letter-spacing: -.04em; }
+.tp-shot[data-pv="koi"] .tp-brand { font-family: Fraunces, Georgia, serif; font-weight: 500; }
+.tp-shot[data-pv="koi"] .tp-lbl::after { content: ''; width: 10px; height: 1.5px; margin-left: 5px; background: #d83a22; }
+.tp-shot[data-pv="koi"] .tp-bar { background: rgba(60, 40, 30, .12); }
+
+.tp-shot[data-pv="gece"] {
+  --pv-ink: #efe8da; --pv-mute: #9aa3b2; --pv-line: rgba(160, 175, 200, .18);
+  --pv-warm: #f2b35b; --pv-wx: #f2b35b; --pv-bar: #efe8da; --pv-bar-pc: #f2b35b; --pv-nav: #f2b35b;
+  background:
+    radial-gradient(ellipse 50% 56% at 24% 52%, #3a2a1a 0%, transparent 78%),
+    linear-gradient(170deg, #121825, #0b0f17 55%, #07090e);
+}
+.tp-shot[data-pv="gece"] .tp-clock { font-weight: 300; }
+
+.tp-shot[data-pv="orman"] {
+  --pv-ink: #eef0e6; --pv-mute: #a9b8a8; --pv-line: rgba(200, 220, 195, .18);
+  --pv-warm: #e8c872; --pv-wx: #e8c872; --pv-bar: #eef0e6; --pv-bar-pc: #9fd3a8; --pv-nav: #9fd3a8;
+  background:
+    radial-gradient(ellipse 54% 60% at 24% 52%, #5b4a2e70 0%, transparent 80%),
+    radial-gradient(ellipse 70% 80% at 78% -20%, #3f6b52, transparent 82%),
+    linear-gradient(160deg, #203128, #17241d 50%, #0f1913 92%);
+}
+
+.tp-shot[data-pv="alacakaranlik"] {
+  --pv-ink: #fbf3f4; --pv-mute: #c8b9cf; --pv-line: rgba(235, 210, 240, .2);
+  --pv-warm: #ff9f7a; --pv-wx: #ffb48f; --pv-bar: #fbf3f4; --pv-bar-pc: #ff9f7a; --pv-nav: #ff9f7a;
+  background:
+    radial-gradient(ellipse 56% 60% at 24% 54%, #c8607055 0%, transparent 82%),
+    radial-gradient(ellipse 80% 80% at 82% -24%, #6a4a8c, transparent 84%),
+    linear-gradient(165deg, #2e2342, #1e1830 50%, #120f1f 92%);
+}
