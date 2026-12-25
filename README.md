@@ -50,6 +50,8 @@ npm start
 
 Open `http://localhost:8787`. Keys `1`–`4` switch between the Home, Music, Art and Settings screens. Sample music data is used when `SPOTIFY_CLIENT_ID` is not set.
 
+The development server listens only on this computer. To open it from other devices on your network, set `HOST=0.0.0.0` in `.env` and use the `?k=` address printed at startup. Set `TAULU_KEY` to keep the same key across restarts.
+
 ## Android build
 
 You need JDK 17 and the Android SDK. For Spotify, put your own client ID in the `.env` file in the root folder (see `.env.example`).
@@ -65,7 +67,8 @@ The minimum Android version is 7.0 (API 24).
 
 - The repository contains no keys, session data or real device addresses. IP addresses in the documents are examples.
 - `.env`, `data/` and `pc-agent/config.json` are ignored by Git; keep your own values there.
-- The notification key is generated randomly on the device at first launch.
+- The key is generated randomly on the device at first launch (32 hex characters; existing installs keep their key). It is shown on the TV under Settings (Ayarlar).
+- Requests from other devices need this key to read data or change settings. Open the interface in a browser as `http://TV_ADDRESS:8787/?k=KEY`; the browser then remembers it in a cookie.
 - The server uses unencrypted HTTP and is meant for your home network only. Do not expose the port to the internet.
 
 ## Documents

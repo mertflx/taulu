@@ -114,7 +114,8 @@ function loadSettingsOnly() {
       box.innerHTML = '<div class="opt"><span class="ov"><span class="pill-no">Anahtar gizli</span></span></div><div class="set-hint">Anahtar yalnızca TV\'nin kendisinde görünür.</div>';
       return;
     }
-    const base = 'http://' + ((h && h.lanIp) || location.hostname) + ':8787/api/home/';
+    const site = 'http://' + ((h && h.lanIp) || location.hostname) + ':8787/';
+    const base = site + 'api/home/';
     const k = encodeURIComponent(st.pushKey);
     const u = function (label, url) { return '<div class="url"><div class="ul">' + label + '</div><code>' + esc(url) + '</code></div>'; };
     box.innerHTML =
@@ -122,6 +123,7 @@ function loadSettingsOnly() {
       u('Cihaz', base + 'device?k=' + k + '&name=…&room=…&type=light&on=1&brightness=…') +
       u('Cihaz sil', base + 'device/remove?k=' + k + '&id=…') +
       u('Test', base + 'ping?k=' + k) +
+      u('Başka cihazdan aç', site + '?k=' + k) +
       '<div class="set-hint">Kestirmeler → URL İçeriğini Al ile kullan (GET ya da POST).' + (purifierIp ? ' Hava temizleyici: ' + esc(purifierIp) : '') + '</div>';
   });
 }

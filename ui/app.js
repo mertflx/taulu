@@ -115,7 +115,10 @@ function setConn(v) {
   if (state) screens.settings.update(state, { connected: connected });
 }
 function poll() {
-  fetch('/api/state', { cache: 'no-store' }).then(function (r) { return r.json(); })
+  fetch('/api/state', { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
     .then(function (s) { setConn(true); applyState(s); })
     .catch(function () { setConn(false); });
 }

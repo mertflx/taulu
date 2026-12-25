@@ -55,7 +55,6 @@ public class TauluService extends Service {
         super.onCreate();
         goForeground();
         hub = new Hub(this);
-        Log.i(TAG, "pushKey=" + hub.settings().pushKey());
 
         SpotifySource spotify = new SpotifySource();
         HomePodSource homepod = new HomePodSource(spotify);

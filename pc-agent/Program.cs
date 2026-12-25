@@ -291,7 +291,7 @@ sealed class UsageBackupSync
         bool needClaude = true, needCodex = true;
         try
         {
-            using var res = await _http.GetAsync(_baseUrl + "/api/usage/status", ct);
+            using var res = await _http.GetAsync($"{_baseUrl}/api/usage/status?k={Uri.EscapeDataString(_pushKey)}", ct);
             if (res.IsSuccessStatusCode)
             {
                 var j = JsonNode.Parse(await res.Content.ReadAsStringAsync(ct))?.AsObject();

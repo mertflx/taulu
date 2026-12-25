@@ -50,6 +50,8 @@ npm start
 
 `http://localhost:8787` adresini aç. `1`–`4` tuşları Ev, Müzik, Tablo ve Ayarlar ekranları arasında geçer. `SPOTIFY_CLIENT_ID` tanımlı değilse örnek müzik verisi kullanılır.
 
+Geliştirme sunucusu yalnızca bu bilgisayardan erişilebilir. Ağdaki başka cihazlardan açmak için `.env` dosyasında `HOST=0.0.0.0` yap ve açılışta yazdırılan `?k=` adresini kullan. Anahtarın yeniden başlatmalarda değişmemesi için `TAULU_KEY` tanımla.
+
 ## Android derlemesi
 
 JDK 17 ve Android SDK gerekir. Spotify için kendi istemci kimliğini kök dizindeki `.env` dosyasına yaz (örnek: `.env.example`).
@@ -65,7 +67,8 @@ En düşük Android sürümü 7.0'dır (API 24).
 
 - Depoda anahtar, oturum bilgisi veya gerçek cihaz adresi yoktur. Belgelerdeki IP adresleri örnektir.
 - `.env`, `data/` ve `pc-agent/config.json` Git'e eklenmez; kendi değerlerini buralarda tut.
-- Bildirim anahtarı ilk açılışta cihazda rastgele üretilir.
+- Anahtar ilk açılışta cihazda rastgele üretilir (32 onaltılık karakter; mevcut kurulumlar kendi anahtarını korur). TV'de Ayarlar ekranında görünür.
+- Başka cihazlardan veri okumak veya ayar değiştirmek için bu anahtar gerekir. Arayüzü tarayıcıda `http://TV_ADRESI:8787/?k=ANAHTAR` adresiyle aç; tarayıcı sonrasında anahtarı çerezde saklar.
 - Sunucu şifresiz HTTP kullanır ve yalnızca ev ağı içindir. Portu internete açma.
 
 ## Belgeler

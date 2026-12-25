@@ -46,7 +46,7 @@ public final class Settings {
     }
 
     private static String randomKey() {
-        byte[] b = new byte[4];
+        byte[] b = new byte[16];
         new SecureRandom().nextBytes(b);
         StringBuilder sb = new StringBuilder();
         for (byte x : b) sb.append(String.format("%02x", x & 0xff));

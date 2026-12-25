@@ -23,7 +23,7 @@ if (-not $PushKey) {
   }
 }
 if (-not $PushKey) {
-  $PushKey = Read-Host 'TV Ayarlar ekranindaki pushKey degerini girin (veya adb logcat pushKey)'
+  $PushKey = Read-Host 'TV Ayarlar ekranindaki pushKey degerini girin'
 }
 if (-not $PushKey) { throw 'pushKey gerekli.' }
 

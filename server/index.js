@@ -2,11 +2,13 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { getState, patch, setMode, onChange, serialize, refreshMusic } from './state.js';
 import { createMockSource } from './sources/mock.js';
 import { createSpotifySource, authUrl, handleCallback, status as spotifyStatus } from './sources/spotify.js';
 import * as settings from './settings.js';
+import { checkAccess, isLoopback, keyCookie } from './access.js';
 
 // .env (proje kökü) varsa yükle
 const ENV_FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.env');
@@ -15,6 +17,9 @@ if (fs.existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UI_DIR = path.resolve(__dirname, '..', 'ui');
 const PORT = Number(process.env.PORT) || 8787;
+const HOST = process.env.HOST || '127.0.0.1';
+// Yerel olmayan istekler için anahtar; tanımlı değilse her açılışta yeniden üretilir
+const KEY = process.env.TAULU_KEY || crypto.randomBytes(16).toString('hex');
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -103,10 +108,12 @@ setInterval(function () {
 }, 25000).unref();
 
 function serveStatic(req, res, pathname) {
-  let rel = decodeURIComponent(pathname);
+  let rel;
+  try { rel = decodeURIComponent(pathname); } catch (e) { rel = null; }
+  if (rel === null || rel.indexOf('\0') !== -1) { res.writeHead(400); return res.end('Bad Request'); }
   if (rel === '/') rel = '/index.html';
   const file = path.normalize(path.join(UI_DIR, rel));
-  if (file.indexOf(UI_DIR) !== 0) { res.writeHead(403); return res.end('Forbidden'); }
+  if (file.indexOf(UI_DIR + path.sep) !== 0) { res.writeHead(403); return res.end('Forbidden'); }
   fs.stat(file, function (err, st) {
     if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Bulunamadı'); }
     const ext = path.extname(file).toLowerCase();
@@ -119,10 +126,21 @@ function serveStatic(req, res, pathname) {
 }
 
 const server = http.createServer(async function (req, res) {
-  const url = new URL(req.url, 'http://localhost');
+  let url;
+  try { url = new URL(req.url, 'http://localhost'); } catch (e) { res.writeHead(400); return res.end('Bad Request'); }
   const p = url.pathname;
 
   try {
+    const access = checkAccess({ method: req.method, headers: req.headers, remoteAddress: req.socket.remoteAddress }, url, KEY);
+    if (access === 'cross-origin') return sendJson(res, 403, { ok: false, error: 'cross-origin' });
+    if (access === 'key') return sendJson(res, 403, { ok: false, error: 'key required' });
+    if (access === 'page') return sendHtml(res, 403, 'Anahtar gerekli',
+      '<p>Adresin sonuna <code>?k=ANAHTAR</code> eklenmeli. Anahtar TV\'de Ayarlar ekranında yazar.</p>');
+    if (access === 'redirect') {
+      res.writeHead(302, { Location: '/', 'Set-Cookie': keyCookie(KEY), 'Cache-Control': 'no-store' });
+      return res.end();
+    }
+
     if (p === '/api/health' && req.method === 'GET') return sendJson(res, 200, { ok: true });
     if (p === '/api/state' && req.method === 'GET') return sendJson(res, 200, serialize());
 
@@ -217,13 +235,22 @@ const server = http.createServer(async function (req, res) {
   }
 });
 
-server.listen(PORT, '0.0.0.0', function () {
+server.listen(PORT, HOST, function () {
   console.log('Taulu hazır, port ' + PORT);
+  if (isLoopback(HOST) || HOST === 'localhost') {
+    console.log('  Yerel : http://' + (HOST.indexOf(':') === -1 ? HOST : '[' + HOST + ']') + ':' + PORT);
+    console.log('  Ağdaki cihazlara açmak için HOST=0.0.0.0 kullan.');
+    return;
+  }
+  const lan = function (ip, name) {
+    console.log('  LAN   : http://' + ip + ':' + PORT + '/?k=' + encodeURIComponent(KEY) + (name ? '  (' + name + ')' : ''));
+  };
+  if (HOST !== '0.0.0.0' && HOST !== '::') return lan(HOST.indexOf(':') === -1 ? HOST : '[' + HOST + ']');
   console.log('  Yerel : http://localhost:' + PORT);
   const nets = os.networkInterfaces();
   Object.keys(nets).forEach(function (k) {
     nets[k].forEach(function (n) {
-      if (n.family === 'IPv4' && !n.internal) console.log('  LAN   : http://' + n.address + ':' + PORT + '  (' + k + ')');
+      if (n.family === 'IPv4' && !n.internal) lan(n.address, k);
     });
   });
 });

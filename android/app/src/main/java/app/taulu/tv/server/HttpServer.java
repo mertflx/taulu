@@ -1,7 +1,11 @@
 package app.taulu.tv.server;
 
+import app.taulu.tv.core.Access;
 import app.taulu.tv.core.Http;
 import app.taulu.tv.core.Hub;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -81,7 +85,6 @@ public final class HttpServer extends NanoHTTPD {
         r.setGzipEncoding(false);
         r.addHeader("Cache-Control", "no-cache");
         r.addHeader("X-Accel-Buffering", "no");
-        r.addHeader("Access-Control-Allow-Origin", "*");
         return r;
     }
 
@@ -131,17 +134,13 @@ public final class HttpServer extends NanoHTTPD {
         try {
             String path = session.getUri();
             Method m = session.getMethod();
-            boolean api = path.startsWith("/api/");
+            // CORS başlığı bilerek yok: başka bir site API yanıtlarını okuyamamalı
+            if (m == Method.OPTIONS) return newFixedLengthResponse(Response.Status.NO_CONTENT, "text/plain", "");
 
-            if (m == Method.OPTIONS) {
-                Response r = newFixedLengthResponse(Response.Status.NO_CONTENT, "text/plain", "");
-                r.addHeader("Access-Control-Allow-Origin", "*");
-                r.addHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-                r.addHeader("Access-Control-Allow-Headers", "Content-Type");
-                return r;
-            }
-
-            if (api && m == Method.GET && path.equals("/api/events")) return sse();
+            Map<String, String> headers = session.getHeaders();
+            String host = headers.get("host");
+            boolean guarded = Access.isProtected(path);
+            if (guarded && !Access.sameOrigin(headers.get("origin"), host)) return toResponse(Http.Res.error(403, "cross-origin"));
 
             Map<String, String> query = new HashMap<>();
             String body = "";
@@ -158,6 +157,26 @@ public final class HttpServer extends NanoHTTPD {
                 if (v != null && !v.isEmpty()) query.put(e.getKey(), v.get(0));
             }
 
+            String key = hub.settings().pushKey();
+            boolean local = Access.isLocal(session.getRemoteIpAddress(), host);
+            boolean keyed = Access.keyMatches(query.get("k"), key)
+                    || Access.keyMatches(headers.get(Access.HEADER), key)
+                    || Access.keyMatches(session.getCookies().read(Access.COOKIE), key)
+                    || Access.keyMatches(bodyKey(body), key);
+            if (!local && !keyed) {
+                if (path.equals("/api/health")) return toResponse(Http.Res.json("{\"ok\":true}"));
+                if (guarded) return toResponse(Http.Res.error(403, "key required"));
+                if (path.equals("/") || path.equals("/index.html")) return toResponse(Http.Res.html(403, KEY_PAGE));
+            }
+            // Uzak tarayıcı: /?k=ANAHTAR bir kez açılır; anahtar çereze geçer, adres çubuğunda kalmaz
+            if (!local && m == Method.GET && path.equals("/") && Access.keyMatches(query.get("k"), key)) {
+                return toResponse(Http.Res.redirect("/").header("Cache-Control", "no-store").header("Set-Cookie",
+                        Access.COOKIE + "=" + key + "; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000"));
+            }
+            if (keyed) query.put("k", key); // başlık/çerezle gelen anahtarı uç noktaların kendi denetimi de görsün
+
+            if (m == Method.GET && path.equals("/api/events")) return sse();
+
             Http.Req req = new Http.Req(m.name(), path, query, body, session.getRemoteIpAddress());
             Http.Res res = null;
             for (Http.Route route : routes) {
@@ -165,23 +184,33 @@ public final class HttpServer extends NanoHTTPD {
                 if (res != null) break;
             }
             if (res == null) res = Http.Res.error(404, "not found");
-            return toResponse(res, api);
+            return toResponse(res);
         } catch (Throwable t) {
             android.util.Log.w("Taulu", "serve failed", t);
             return plain(Response.Status.INTERNAL_ERROR, "server error");
         }
     }
 
+    private static final String KEY_PAGE = "<!doctype html><meta charset=\"utf-8\">"
+            + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Taulu</title>"
+            + "<body style=\"font:16px system-ui;max-width:560px;margin:10vh auto;padding:0 16px\"><h2>Anahtar gerekli</h2>"
+            + "<p>Bu adresi sonuna <code>?k=ANAHTAR</code> ekleyerek aç. Anahtar, televizyonda Ayarlar ekranındadır.</p></body>";
+
+    /** JSON gövdesindeki "k" alanı; yoksa null. */
+    private static String bodyKey(String body) {
+        if (!body.trim().startsWith("{")) return null;
+        try { return new JSONObject(body).optString("k", null); } catch (JSONException e) { return null; }
+    }
+
     private static Response plain(Response.IStatus st, String msg) {
         return newFixedLengthResponse(st, "text/plain; charset=utf-8", msg);
     }
 
-    private static Response toResponse(Http.Res res, boolean api) {
+    private static Response toResponse(Http.Res res) {
         Response.IStatus st = status(res.status);
         Response r = newFixedLengthResponse(st, res.mime, new ByteArrayInputStream(res.body), res.body.length);
         r.setGzipEncoding(false);
         for (Map.Entry<String, String> h : res.headers.entrySet()) r.addHeader(h.getKey(), h.getValue());
-        if (api) r.addHeader("Access-Control-Allow-Origin", "*");
         return r;
     }
 

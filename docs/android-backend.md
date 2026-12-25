@@ -32,12 +32,20 @@ serverNow                                                               // her y
 `music.output` = ayar zorlaması varsa o, yoksa `airplay.active ? 'airplay' : 'direct'` (Hub hesaplar).
 
 ## Uç noktalar
+Erişim kuralı (Android ve `server/` aynı):
+- Cihazın kendisinden gelen istek (döngü adresi ve `Host` = `127.0.0.1`, `localhost` veya `[::1]`) erişim anahtarı istemez. Uç noktanın ayrıca istediği `k=` geçerlidir.
+- Diğer bütün `/api/*` ve `/auth/*` istekleri `pushKey` ister: `k` sorgusu, `X-Taulu-Key` başlığı, `taulu_key` çerezi veya (yalnızca Android) JSON gövdede `k`. Yoksa ya da yanlışsa 403 `{ok:false,error:"key required"}`.
+- `Origin` başlığının adresi `Host`'tan farklıysa, yerel istek de olsa 403 `{ok:false,error:"cross-origin"}`. `Access-Control-Allow-Origin` gönderilmez.
+- Yerel olmayan tarayıcı `/?k=ANAHTAR` ile açar; anahtar `taulu_key` çerezine yazılır ve `/` adresine yönlendirilir. Anahtarsız `/` ve `/index.html` 403 döner, diğer statik dosyalar açıktır.
+
+`pushKey` yeni kurulumlarda 32 onaltılık karakterdir; mevcut anahtarlar korunur.
+
 Çekirdek (CoreRoutes):
-- `GET /api/health` → `{ok:true, version}`
+- `GET /api/health` → anahtarsız da açık; yetkisiz istekte yalnızca `{ok:true}`, yetkili istekte `{ok:true, version}`
 - `GET /api/state` → `hub.serialize()`
 - `GET /api/events` → SSE. Bağlanınca hemen bir `state` olayı, her yayında `event: state\ndata: <hub.serialize()>\n\n`, 25 sn'de bir `: ping`.
 - `POST /api/mode {mode}` → `hub.setForcedMode`
-- `GET /api/settings` → `settings.snapshot()`; `pushKey` YALNIZCA `req.isLocal()` ise dahil edilir.
+- `GET /api/settings` → `settings.snapshot()` (yerel değilse anahtar gerekir); `pushKey` YALNIZCA `req.isLocal()` ise dahil edilir.
 - `POST /api/settings` (yalnızca yerel) → `hub.mergeSettings`
 - `POST /api/latency {adjustMs}|{setMs}` → `hub.adjustLatency` / `hub.setLatency` (−1000..5000)
 - `POST /api/output {output: null|'direct'|'airplay'}` → `hub.setOutputOverride`
