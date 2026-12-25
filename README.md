@@ -73,10 +73,8 @@ The minimum Android version is 7.0 (API 24).
 
 ## Documents
 
-These are in Turkish.
-
 - [Android backend and endpoints](docs/android-backend.md)
-- [Apple Home automations](docs/apple-home-otomasyonlari.md)
+- [Apple Home automations](docs/apple-home-automations.md)
 - [Music data contract](docs/music-contract.md)
 
 ## Credits

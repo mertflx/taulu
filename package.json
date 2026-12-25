@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Taulu - TV akıllı ev paneli",
+  "description": "Taulu - smart home dashboard for the TV",
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js"

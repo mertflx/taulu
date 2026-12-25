@@ -1,51 +1,53 @@
-# Müzik veri sözleşmesi (sunucu ↔ TV arayüzü)
+<p align="right"><b>English</b> · <a href="music-contract.tr.md">Türkçe</a></p>
 
-Sunucu `state.music` alanını bu biçimde tutar. SSE `state` olayları ve `GET /api/state` bunu taşır.
+# Music data contract (server ↔ TV interface)
+
+The server keeps `state.music` in this format. SSE `state` events and `GET /api/state` carry it.
 
 ```js
 music: {
-  source: 'spotify' | 'homepod' | 'mock' | 'none',  // homepod: HomePod MRP (AirPlay) üzerinden
+  source: 'spotify' | 'homepod' | 'mock' | 'none',  // homepod: over HomePod MRP (AirPlay)
   isPlaying: boolean,
-  trackId: string | null,          // değiştiğinde arayüz şarkı geçişi yapar
+  trackId: string | null,          // the interface switches songs when this changes
   title: string, artist: string, album: string,
-  coverUrl: string | null,         // AYNI KÖKENDEN: '/api/art?u=<encoded i.scdn.co url>' (canvas renk okuma için)
+  coverUrl: string | null,         // SAME ORIGIN: '/api/art?u=<encoded i.scdn.co url>' (so the canvas can read colors)
   durationMs: number,
-  progressMs: number,              // sampledAt anındaki gerçek konum (Spotify'ın bildirdiği)
-  sampledAt: number,               // progressMs'in geçerli olduğu an, SUNUCU saatiyle epoch ms
-  device: { id, name, type, volume } | null,   // Spotify çalan cihaz (type: 'Computer' | 'Smartphone' | 'Speaker' | ...)
-  output: 'direct' | 'airplay',    // airplay = ses HomePod'a gidiyor (şimdilik ayardan; ileride Home Assistant'tan otomatik)
-  offsetMs: number,                // uygulanacak toplam ses gecikmesi (ms). Arayüz şarkı sözlerini bu kadar GERİDEN gösterir
+  progressMs: number,              // actual position at sampledAt (as reported by Spotify)
+  sampledAt: number,               // when progressMs was valid, epoch ms on the SERVER clock
+  device: { id, name, type, volume } | null,   // device playing Spotify (type: 'Computer' | 'Smartphone' | 'Speaker' | ...)
+  output: 'direct' | 'airplay',    // airplay = sound goes to the HomePod
+  offsetMs: number,                // total audio delay to apply (ms). The interface shows lyrics this much LATER
   lyrics: { synced: boolean, lines: [{ t: number /*ms*/, line: string }], source: 'lrclib' | 'mock' } | null,
   lyricsStatus: 'loading' | 'ok' | 'none',
-  videoId: string | null,          // YouTube resmi klibi (sessiz arka plan sahnesi); bulunamazsa null
-  videoCandidates: string[] | null // yedek klipler (yerleştirme kapalıysa sıradaki denenir)
+  videoId: string | null,          // official YouTube clip (silent background scene); null if not found
+  videoCandidates: string[] | null // fallback clips (the next one is tried when embedding is disabled)
 }
 ```
 
-Her SSE `state` mesajı ve `/api/state` yanıtı ayrıca üst düzeyde `serverNow` (epoch ms, sunucu saati) taşır.
+Every SSE `state` message and `/api/state` response also carries a top-level `serverNow` (epoch ms, server clock).
 
-## Arayüzde konum hesabı
+## Position calculation in the interface
 
 ```
-skew      = serverNow - Date.now()            // her mesajda güncellenir (kayan ortalama)
+skew      = serverNow - Date.now()            // updated with every message (moving average)
 serverT   = Date.now() + skew
 position  = isPlaying ? progressMs + (serverT - sampledAt) - offsetMs : progressMs - offsetMs
 ```
-`position` 0..durationMs aralığına kırpılır ve her animasyon karesinde yeniden hesaplanır (requestAnimationFrame).
+`position` is clamped to 0..durationMs and recalculated on every animation frame (requestAnimationFrame).
 
-## Gecikme (latency) ayarları
+## Latency settings
 
-`data/settings.json` (gitignore'da):
+`data/settings.json` (ignored by Git):
 ```json
-{ "latency": { "directMs": 0, "airplayMs": 2000, "devices": { "<Spotify cihaz adı>": 150 } }, "outputOverride": null }
+{ "latency": { "directMs": 0, "airplayMs": 2000, "devices": { "<Spotify device name>": 150 } }, "outputOverride": null }
 ```
 - `offsetMs = (output === 'airplay' ? airplayMs : directMs) + (devices[device.name] || 0)`
-- `outputOverride`: `null` (otomatik) | `'direct'` | `'airplay'`. Home Assistant gelene kadar otomatik = `'direct'`.
+- `outputOverride`: `null` (automatic) | `'direct'` | `'airplay'`. On the TV, automatic follows AirPlay detection (see [android-backend.md](android-backend.md)).
 
-### Uç noktalar
-- `GET  /api/settings` → settings.json içeriği
-- `POST /api/latency` `{ "adjustMs": 100 }` → ŞU ANKİ çıkışın (airplayMs veya directMs) değerini artırır/azaltır, kaydeder, yayınlar. `{ "setMs": 1800 }` doğrudan yazar.
+### Endpoints
+- `GET  /api/settings` → contents of settings.json
+- `POST /api/latency` `{ "adjustMs": 100 }` → raises or lowers the value of the CURRENT output (airplayMs or directMs), saves and broadcasts it. `{ "setMs": 1800 }` writes it directly.
 - `POST /api/output` `{ "output": "airplay" | "direct" | null }` → outputOverride
-- `GET  /api/art?u=<url>` → yalnızca `i.scdn.co` görsellerini vekil olarak sunar (önbellekli)
-- `GET  /auth/spotify` → Spotify girişine yönlendirir (PKCE). `GET /auth/spotify/callback` → token kaydeder.
+- `GET  /api/art?u=<url>` → proxies `i.scdn.co` images only (cached)
+- `GET  /auth/spotify` → redirects to Spotify sign-in (PKCE). `GET /auth/spotify/callback` → saves the token.
 - `GET  /api/spotify/status` → `{ configured, authorized, user }`

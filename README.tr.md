@@ -73,9 +73,9 @@ En düşük Android sürümü 7.0'dır (API 24).
 
 ## Belgeler
 
-- [Android arka ucu ve uç noktalar](docs/android-backend.md)
-- [Apple Home otomasyonları](docs/apple-home-otomasyonlari.md)
-- [Müzik veri sözleşmesi](docs/music-contract.md)
+- [Android arka ucu ve uç noktalar](docs/android-backend.tr.md)
+- [Apple Home otomasyonları](docs/apple-home-automations.tr.md)
+- [Müzik veri sözleşmesi](docs/music-contract.tr.md)
 
 ## Teşekkür
 

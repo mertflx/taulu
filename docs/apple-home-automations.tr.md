@@ -1,3 +1,5 @@
+<p align="right"><a href="apple-home-automations.md">English</a> · <b>Türkçe</b></p>
+
 # Apple Home otomasyonları
 
 Işık ve priz değişikliklerini, HomePod'un sıcaklık ve nem değerlerini Taulu'ya bildirmek için Ev uygulamasında otomasyon kurulur. Otomasyonları ev merkezi (HomePod veya Apple TV) çalıştırır; telefonun açık olması gerekmez.
@@ -24,6 +26,8 @@ Işık ve priz değişikliklerini, HomePod'un sıcaklık ve nem değerlerini Tau
 | Lambader | Kapanır | `http://TV_ADRESI:8787/api/home/device?k=ANAHTAR&id=lambader&name=Lambader&room=Salon&type=light&on=0` |
 | Priz | Açılır | `http://TV_ADRESI:8787/api/home/device?k=ANAHTAR&id=priz&name=Priz&room=Salon&type=outlet&on=1` |
 | Priz | Kapanır | `http://TV_ADRESI:8787/api/home/device?k=ANAHTAR&id=priz&name=Priz&room=Salon&type=outlet&on=0` |
+
+Işıkların `id` değerlerini değiştirme, salon sahnesi bunları arar: `salon` (tavan), `lambader` ve `masa`. `name` serbesttir.
 
 Addaki Türkçe karakterler URL içinde kodlanmalıdır: `ı` → `%C4%B1`, boşluk → `%20`. Işıklar için isteğe bağlı `brightness=80` eklenebilir.
 
