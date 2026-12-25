@@ -80,3 +80,7 @@ En düşük Android sürümü 7.0'dır (API 24).
 ## Teşekkür
 
 HomePod bağlantısı [pyatv](https://github.com/postlund/pyatv) projesinden uyarlanmıştır. Üçüncü taraf lisansları [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır. Apple, Spotify, Xiaomi, Anthropic ve OpenAI ile resmî bir bağı yoktur.
+
+## Lisans
+
+[MIT](LICENSE). Üçüncü taraf parçalar kendi lisanslarını korur, bkz. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

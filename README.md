@@ -80,3 +80,7 @@ The minimum Android version is 7.0 (API 24).
 ## Credits
 
 The HomePod connection is adapted from [pyatv](https://github.com/postlund/pyatv). Third-party licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Taulu is not affiliated with Apple, Spotify, Xiaomi, Anthropic or OpenAI.
+
+## License
+
+[MIT](LICENSE). Third-party parts keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
